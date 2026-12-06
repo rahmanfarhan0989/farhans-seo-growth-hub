@@ -1088,3 +1088,83 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   .wa-float { bottom: 76px; right: 16px; width: 52px; height: 52px; }
   body { padding-bottom: 66px; }
 }
+
+/* ==========================================================================
+   E-E-A-T, AEO, GEO & YMYL Trust Blocks
+   ========================================================================== */
+.eeat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--grey-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  margin-bottom: 28px;
+  font-size: 0.86rem;
+  color: var(--text-body);
+}
+
+.eeat-bar strong { color: var(--navy); }
+
+.aeo-box {
+  background: linear-gradient(135deg, rgba(10, 31, 68, 0.04), rgba(212, 175, 55, 0.09));
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  margin: 24px 0 32px;
+}
+
+.aeo-box h3 {
+  font-size: 1.08rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.geo-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin: 24px 0;
+}
+
+.geo-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  font-size: 0.92rem;
+}
+
+.geo-table th {
+  background: var(--navy);
+  color: var(--white);
+  text-align: left;
+  padding: 14px 18px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+.geo-table td {
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.geo-table tr:last-child td { border-bottom: none; }
+
+.ymyl-box {
+  background: var(--grey-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px 26px;
+  margin-top: 28px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.ymyl-box strong { color: var(--navy); }
