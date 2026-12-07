@@ -17,6 +17,373 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
+/* ==========================================================================
+   Farhan's SEO Growth Hub — Kuestenkurs Design System
+   Palette: warm off-white #FAF9F6 | white | near-black #111111 | gold #F2B705
+   Fonts: Playfair Display (serif headings) | Inter (body)
+   NO navy. All buttons are pills. Cards radius 20-24px, soft shadows.
+   Serves both the self-contained index.html SPA and the inner pages
+   (assets/css/styles.css) — both class naming variants are defined.
+   ========================================================================== */
+
+:root {
+  /* Inner-page variable names (kept so inline var(--navy) styles still work) */
+  --navy: #111111;
+  --navy-deep: #0B0B0B;
+  --navy-mid: #1F1F1F;
+  --gold: #F2B705;
+  --gold-bright: #F7C948;
+  --gold-hover: #9A7400;
+  --gold-tint: rgba(242, 183, 5, 0.12);
+  --white: #FFFFFF;
+  --grey-bg: #F3F1EA;
+  --border: #E8E6E1;
+  --text-main: #111111;
+  --text-body: #3D3D3D;
+  --text-muted: #6B6B6B;
+  --green: #1E9E6A;
+  --green-soft: rgba(30, 158, 106, 0.12);
+  --red-soft: rgba(185, 28, 28, 0.06);
+  --off: #FAF9F6;
+  /* Index SPA variable names */
+  --navy-2: #111111;
+  --navy-3: #1F1F1F;
+  --navy-4: #262626;
+  --gold-2: #9A7400;
+  --gold-3: #F7C948;
+  --gold-soft: #FDF6D8;
+  --bg: #FAF9F6;
+  --grey: #F3F1EA;
+  --grey-2: #E8E6E1;
+  --ink: #111111;
+  --muted: #6B6B6B;
+  --line: #E8E6E1;
+  --wa: #25D366;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius: 20px;
+  --radius-xl: 28px;
+  --shadow-sm: 0 2px 10px rgba(17, 17, 17, 0.04);
+  --shadow-md: 0 12px 32px rgba(17, 17, 17, 0.08);
+  --shadow-lg: 0 24px 60px rgba(17, 17, 17, 0.12);
+  --shadow: 0 10px 30px rgba(17, 17, 17, 0.08);
+  --shadow-gold: 0 12px 32px rgba(242, 183, 5, 0.30);
+  --ease: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-body);
+  background: var(--off);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  color: var(--text-main);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+a { color: inherit; text-decoration: none; transition: var(--ease); }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; }
+p { margin: 0; }
+
+.container, .wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section, section { padding: 88px 0; }
+.bg-grey, .sec-grey { background-color: var(--grey-bg); }
+.bg-navy, .sec-navy { background-color: var(--navy); color: #fff; }
+.bg-navy h1, .bg-navy h2, .bg-navy h3, .bg-navy h4,
+.sec-navy h1, .sec-navy h2, .sec-navy h3, .sec-navy h4 { color: #fff; }
+.sec-navy p, .bg-navy p { color: rgba(255, 255, 255, 0.75); }
+.text-gold { color: var(--gold-hover); }
+.text-center { text-align: center; }
+
+/* Section heading: eyebrow + large serif title + short grey subtext */
+.section-head, .sec-head {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+.section-head.left, .sec-head.left { margin-left: 0; text-align: left; }
+
+.eyebrow, .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-hover);
+  margin-bottom: 14px;
+}
+.eyebrow::before, .kicker::before,
+.eyebrow::after, .kicker::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.bg-navy .eyebrow, .sec-navy .kicker { color: var(--gold); }
+
+.section-title, .sec-head h2 {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  margin-bottom: 14px;
+  line-height: 1.12;
+}
+.section-desc, .sec-head p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+.bg-navy .section-desc, .sec-navy .sec-head p { color: rgba(255, 255, 255, 0.75); }
+
+/* Buttons — all fully rounded pills */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: var(--ease);
+  white-space: nowrap;
+  min-height: 48px;
+  text-align: center;
+}
+.btn:active { transform: translateY(1px); }
+.btn-sm { padding: 10px 20px; font-size: 14px; min-height: 44px; }
+.btn-lg { padding: 16px 34px; font-size: 1rem; }
+
+.btn-gold { background: var(--gold); color: #111; box-shadow: 0 8px 20px rgba(242, 183, 5, 0.30); }
+.btn-gold:hover { background: var(--gold-bright); transform: translateY(-2px); }
+
+.btn-navy { background: #111; color: #fff; }
+.btn-navy:hover { background: #2A2A2A; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+.btn-outline, .btn-outline-navy {
+  background: transparent;
+  color: #111;
+  border-color: #111;
+}
+.btn-outline:hover, .btn-outline-navy:hover {
+  background: #111;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline-white, .btn-outline-w {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.btn-outline-white:hover, .btn-outline-w:hover {
+  background: #fff;
+  color: #111;
+  transform: translateY(-2px);
+}
+
+.btn-white { background: #fff; color: #111; }
+.btn-white:hover { background: var(--grey-bg); transform: translateY(-2px); }
+
+.btn-whatsapp, .btn-wa { background: #25D366; color: #fff; }
+.btn-whatsapp:hover, .btn-wa:hover {
+  background: #1EBE5B;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+}
+
+/* Header CTA is always the black pill */
+.header-cta {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  background: #111 !important;
+  color: #fff !important;
+  border-color: #111 !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+}
+.header-cta:hover { background: #2A2A2A !important; }
+
+/* ==========================================================================
+   Topbar — removed in the Kuestenkurs system (no top bar)
+   ========================================================================== */
+.topbar { display: none !important; }
+
+/* ==========================================================================
+   Sticky floating pill header
+   ========================================================================== */
+.site-header, header.site {
+  position: sticky;
+  top: 12px;
+  z-index: 1000;
+  max-width: 1100px;
+  margin: 12px auto 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(17, 17, 17, 0.08);
+}
+.site-header.scrolled, header.site.scrolled { box-shadow: 0 14px 36px rgba(17, 17, 17, 0.12); }
+
+.header-inner, .header-in {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 0 12px 0 20px;
+}
+
+.brand, .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #111;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.logo-mark { width: 40px; height: 40px; flex-shrink: 0; }
+
+.brand-title, .logo-text b {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: #111;
+  display: block;
+  line-height: 1.15;
+}
+.logo-text { line-height: 1.15; }
+.brand-tagline, .logo-text span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-hover);
+  display: block;
+}
+
+.nav-links, nav.main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin: 0;
+  justify-self: center;
+}
+
+.nav-link, nav.main a, nav.main button {
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #111;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.nav-link:hover, nav.main a:hover, nav.main button:hover { background: var(--grey-bg); }
+.nav-link.active, nav.main a.active, nav.main button.active {
+  background: none;
+  color: var(--gold-hover);
+}
+
+.nav-drop, .dropdown { position: relative; display: inline-flex; }
+
+.nav-drop-menu, .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 290px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: var(--ease);
+  z-index: 99;
+}
+.nav-drop:hover .nav-drop-menu,
+.nav-drop:focus-within .nav-drop-menu,
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-drop-item, .dropdown-menu a {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  min-height: 40px;
+  width: 100%;
+}
+.nav-drop-item:hover, .dropdown-menu a:hover { background: var(--grey-bg); }
+.dropdown-menu a.all { color: var(--gold-hover); }
+
+.mobile-btn, .burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #111;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
 
 /* ==========================================================================
    Pages (SPA)
