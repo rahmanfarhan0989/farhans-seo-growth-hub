@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
   }
 
-  // Lead & Free Audit Forms
+  // Lead & Free Audit Forms — no backend on this static site, so send via WhatsApp
   document.querySelectorAll('.js-form').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -143,12 +143,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const name = String(data.get('name') || 'Business Owner');
       const business = String(data.get('business') || 'Your Business');
       const phone = String(data.get('phone') || '');
+      const website = String(data.get('website') || '');
       const service = String(data.get('service') || 'Local SEO');
-      const waText = encodeURIComponent(`Hi Farhan, I'm ${name} from ${business}. I requested ${service}.`);
+      const message = String(data.get('message') || '');
+      const text = `Hi Farhan, I want a Free SEO Audit.\n\nName: ${name}\nBusiness: ${business}\nPhone: ${phone}${website ? `\nWebsite: ${website}` : ''}\nService Needed: ${service}${message ? `\nMessage: ${message}` : ''}`;
+      window.open('https://wa.me/8801584061681?text=' + encodeURIComponent(text), '_blank');
 
       if (msg) {
         msg.className = 'form-msg ok';
-        msg.innerHTML = `Thank you, <strong>${esc(name)}</strong>! We received your request for <strong>${esc(business)}</strong> (${esc(service)}). Farhan will contact <strong>${esc(phone)}</strong> soon — or <a href="https://wa.me/8801584061681?text=${waText}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">message on WhatsApp now</a>.`;
+        msg.innerHTML = `Thank you, <strong>${esc(name)}</strong>! Opening WhatsApp with your request for <strong>${esc(business)}</strong> (${esc(service)}) — just press send there and Farhan will contact <strong>${esc(phone)}</strong> soon.`;
       }
       form.reset();
     });
