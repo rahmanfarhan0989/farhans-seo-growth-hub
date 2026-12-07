@@ -11,13 +11,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Mobile Menu Toggle
-  const mobileBtn = document.querySelector('.mobile-btn');
+  // Mobile Bar: add WhatsApp button so all pages match the homepage (Call + WhatsApp + Free Audit)
+  const mobileBar = document.querySelector('.mobile-bar');
+  if (mobileBar && !mobileBar.querySelector('[data-wa-btn]')) {
+    const wa = document.createElement('a');
+    wa.href = 'https://wa.me/8801584061681';
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.className = 'btn btn-whatsapp btn-sm';
+    wa.style.flex = '1';
+    wa.setAttribute('data-wa-btn', '1');
+    wa.textContent = 'WhatsApp';
+    mobileBar.insertBefore(wa, mobileBar.children[1] || null);
+  }
+
+  // Menu unification: make every inner page's menu identical to the homepage
+  // (homepage order is Blog before FAQ; inner pages had FAQ before Blog)
   const navLinks = document.querySelector('.nav-links');
+  if (navLinks) {
+    const blogLink = navLinks.querySelector('a[href="blog.html"]');
+    const faqLink = navLinks.querySelector('a[href="faq.html"]');
+    if (blogLink && faqLink && (blogLink.compareDocumentPosition(faqLink) & Node.DOCUMENT_POSITION_PRECEDING)) {
+      navLinks.insertBefore(blogLink, faqLink);
+    }
+    // Same CTA text as the homepage
+    document.querySelectorAll('.header-cta').forEach((btn) => {
+      if (btn.textContent.trim() === 'Free Audit') btn.textContent = 'Get Free SEO Audit';
+    });
+  }
+
+  // Mobile Menu Toggle (reuses navLinks declared above)
+  // Full-screen overlay menu: toggle header state for the CTA + close icon
+  const mobileBtn = document.querySelector('.mobile-btn');
   if (mobileBtn && navLinks) {
     mobileBtn.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       mobileBtn.setAttribute('aria-expanded', String(open));
+      const hdr = mobileBtn.closest('.site-header');
+      if (hdr) hdr.classList.toggle('menu-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
     });
   }
 
@@ -41,6 +73,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // First FAQ open by default (Kuestenkurs pattern)
+  const firstFaq = document.querySelector('.faq-box');
+  if (firstFaq && !firstFaq.classList.contains('open')) {
+    firstFaq.classList.add('open');
+    const firstBody = firstFaq.querySelector('.faq-body');
+    if (firstBody) firstBody.style.maxHeight = firstBody.scrollHeight + 'px';
+  }
 
   // Testimonial Slider
   const track = document.querySelector('.slider-track');
