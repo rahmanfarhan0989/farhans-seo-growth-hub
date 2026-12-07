@@ -194,12 +194,12 @@ p { margin: 0; }
   transform: translateY(-2px);
 }
 
-.btn-outline-white, .btn-outline-w {
+.btn-outline, .btn-outline {
   background: transparent;
   color: #fff;
   border-color: rgba(255, 255, 255, 0.55);
 }
-.btn-outline-white:hover, .btn-outline-w:hover {
+.btn-outline:hover, .btn-outline:hover {
   background: #fff;
   color: #111;
   transform: translateY(-2px);
@@ -1737,7 +1737,10 @@ footer.site p, .site-footer p { font-size: 0.9rem; color: var(--text-body); }
   }
 
   /* Full-screen overlay menu — index SPA */
-  .mobile-nav.open {
+  /* FIX 2026-12-07: hide mobile nav on desktop (was rendering as duplicate nav row); cap media so logo can never blow up */
+.mobile-nav { display: none; }
+img, svg { max-width: 100%; }
+.mobile-nav.open {
     position: fixed;
     inset: 0;
     z-index: 200;
@@ -1906,7 +1909,7 @@ footer.site p, .site-footer p { font-size: 0.9rem; color: var(--text-body); }
 <header class="site">
   <div class="wrap header-in">
     <div class="logo" data-nav="home" role="button" tabindex="0" aria-label="Farhan's SEO Growth Hub — home">
-      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3C14.6 3 7 10.5 7 19.8 7 31.5 24 45 24 45s17-13.5 17-25.2C41 10.5 33.4 3 24 3z" fill="#111111"/><path d="M24 12.5c-4 0-7.2 3.2-7.2 7.2S20 26.9 24 26.9s7.2-3.2 7.2-7.2-3.2-7.2-7.2-7.2z" fill="#F2B705"/><circle cx="24" cy="19.7" r="3.1" fill="#111111"/></svg>
+      <svg class="logo-mark" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path d="M24 3C14.6 3 7 10.5 7 19.8 7 31.5 24 45 24 45s17-13.5 17-25.2C41 10.5 33.4 3 24 3z" fill="#111111"/><path d="M24 12.5c-4 0-7.2 3.2-7.2 7.2S20 26.9 24 26.9s7.2-3.2 7.2-7.2-3.2-7.2-7.2-7.2z" fill="#F2B705"/><circle cx="24" cy="19.7" r="3.1" fill="#111111"/></svg>
       <div class="logo-text"><b>Farhan's SEO</b><span>Growth Hub</span></div>
     </div>
     <nav class="main" id="mainNav" aria-label="Main navigation"></nav>
@@ -2216,7 +2219,7 @@ footer.site p, .site-footer p { font-size: 0.9rem; color: var(--text-body); }
         <div class="cta-btns">
           <button class="btn btn-gold" data-nav="contact" data-audit="1">Get My Free Audit</button>
           <a class="btn btn-wa" href="https://wa.me/8801584061681?text=Hi%20Farhan%2C%20I%20want%20a%20free%20SEO%20audit%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp</a>
-          <a class="btn btn-outline-w" href="tel:+8801584061681">Call +880 1584-061681</a>
+          <a class="btn btn-outline" href="tel:+8801584061681">Call +880 1584-061681</a>
         </div>
       </div>
     </div>
@@ -2290,7 +2293,7 @@ footer.site p, .site-footer p { font-size: 0.9rem; color: var(--text-body); }
       <p>Start with a free audit. You'll get honest findings and a clear plan — whether you hire us or not.</p>
       <div class="cta-btns">
         <button class="btn btn-gold" data-nav="contact" data-audit="1">Get My Free Audit</button>
-        <button class="btn btn-outline-w" data-nav="services">Explore Services</button>
+        <button class="btn btn-outline" data-nav="services">Explore Services</button>
       </div>
     </div></div>
   </section>
@@ -2687,7 +2690,7 @@ footer.site p, .site-footer p { font-size: 0.9rem; color: var(--text-body); }
     <div class="foot-grid">
       <div>
         <div class="logo" style="margin-bottom:16px">
-          <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3C14.6 3 7 10.5 7 19.8 7 31.5 24 45 24 45s17-13.5 17-25.2C41 10.5 33.4 3 24 3z" fill="#F2B705"/><path d="M24 12.5c-4 0-7.2 3.2-7.2 7.2S20 26.9 24 26.9s7.2-3.2 7.2-7.2-3.2-7.2-7.2-7.2z" fill="#111111"/><circle cx="24" cy="19.7" r="3.1" fill="#F2B705"/></svg>
+          <svg class="logo-mark" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path d="M24 3C14.6 3 7 10.5 7 19.8 7 31.5 24 45 24 45s17-13.5 17-25.2C41 10.5 33.4 3 24 3z" fill="#F2B705"/><path d="M24 12.5c-4 0-7.2 3.2-7.2 7.2S20 26.9 24 26.9s7.2-3.2 7.2-7.2-3.2-7.2-7.2-7.2z" fill="#111111"/><circle cx="24" cy="19.7" r="3.1" fill="#F2B705"/></svg>
           <div class="logo-text"><b>Farhan's SEO</b><span>Growth Hub</span></div>
         </div>
         <p>Helping local businesses get found on Google — more calls, more customers, more sales through proven Local SEO.</p>
