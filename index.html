@@ -1641,10 +1641,6 @@ footer.site p, .site-footer p { font-size: 0.9rem; color: var(--text-body); }
 /* ==========================================================================
    Responsive
    ========================================================================== */
-/* FIX 2026-12-07: hide mobile nav on desktop — top-level so it applies at all widths (was nested in a max-width media query, so desktop still showed the duplicate row) */
-.mobile-nav { display: none; }
-img, svg { max-width: 100%; }
-
 @media (max-width: 1024px) {
   .hero-grid, .about-wrap, .cta-split, .two-col { grid-template-columns: 1fr; gap: 36px; }
   .grid-3, .grid-4, .g3, .value-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1742,6 +1738,8 @@ img, svg { max-width: 100%; }
 
   /* Full-screen overlay menu — index SPA */
   /* FIX 2026-12-07: hide mobile nav on desktop (was rendering as duplicate nav row); cap media so logo can never blow up */
+.mobile-nav { display: none; }
+img, svg { max-width: 100%; }
 .mobile-nav.open {
     position: fixed;
     inset: 0;
