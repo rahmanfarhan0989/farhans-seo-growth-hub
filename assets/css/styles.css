@@ -1718,7 +1718,10 @@ footer.site p, .site-footer p { font-size: 0.9rem; color: var(--text-body); }
   }
 
   /* Full-screen overlay menu — index SPA */
-  .mobile-nav.open {
+  /* FIX 2026-12-07: hide mobile nav on desktop (was rendering as duplicate nav row); cap media so logo can never blow up */
+.mobile-nav { display: none; }
+img, svg { max-width: 100%; }
+.mobile-nav.open {
     position: fixed;
     inset: 0;
     z-index: 200;
