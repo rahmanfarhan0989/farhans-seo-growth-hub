@@ -4,4 +4,4 @@ Disallow: /newsletter-success/
 Disallow: /search/
 Disallow: /admin/
 
-Sitemap: https://farhansseogrowthhub.com/sitemap.xml
+Sitemap: https://rahmanfarhan0989.github.io/farhans-seo-growth-hub/sitemap.xml
