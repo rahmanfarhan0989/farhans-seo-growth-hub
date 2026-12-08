@@ -1990,6 +1990,43 @@ img, svg { max-width: 100%; }
 /* Blog dropdown header fix */
 .hero .btn-outline,#page-home .btn-outline{color:#111;border-color:#d8cfba;background:#fff}
 .hero .btn-outline:hover,#page-home .btn-outline:hover{color:#111;background:#f7f1df}
+
+/* Manual HTML components: subscribe, newsletter, admin (2026-12-08) */
+.newsletter-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
+.newsletter-copy h1{font-size:clamp(36px,5vw,58px);line-height:1.05;margin:12px 0 18px}
+.newsletter-copy p{font-size:1.05rem;color:#555}
+.newsletter-points{display:grid;gap:12px;margin:26px 0;padding:0;list-style:none}
+.newsletter-points li{display:flex;gap:12px;align-items:flex-start;color:#333}
+.newsletter-points b{color:#111}
+.check-dot{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#F2B705;color:#111;display:grid;place-items:center;font-weight:800}
+.subscribe-card{background:#111;color:#fff;border-radius:28px;padding:34px;box-shadow:0 24px 60px rgba(17,17,17,.18)}
+.subscribe-card h2{color:#fff;margin:8px 0 10px}
+.subscribe-card p{color:#ddd}
+.subscribe-card label{font-weight:700;font-size:.92rem}
+.subscribe-card .newsletter-form{gap:14px;margin-top:22px}
+.subscribe-card input[type="text"],.subscribe-card input[type="email"]{min-height:54px}
+.consent-row{display:flex;gap:10px;align-items:flex-start;color:#ddd;font-size:.88rem;line-height:1.45}
+.consent-row input{margin-top:3px;width:18px;height:18px;accent-color:#F2B705}
+.newsletter-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.benefit-card{background:#fff;border:1px solid #e8e2d6;border-radius:24px;padding:26px}
+.benefit-card .icon{width:48px;height:48px;border-radius:16px;background:#fff3c4;display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.admin-shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.admin-nav{background:#111;color:#fff;border-radius:24px;padding:24px;position:sticky;top:104px}
+.admin-nav h3{color:#fff;margin-bottom:16px}
+.admin-nav a{display:block;color:#eee;text-decoration:none;padding:10px 12px;border-radius:12px;font-weight:650}
+.admin-nav a:hover{background:rgba(255,255,255,.1);color:#F2B705}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px}
+.kpi-card{background:#fff;border:1px solid #e8e2d6;border-radius:22px;padding:24px}
+.kpi-card span{color:#777;font-size:.84rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kpi-card strong{display:block;font-size:2.2rem;line-height:1;margin:10px 0 6px;color:#111}
+.kpi-card p{color:#666;margin:0}
+.admin-section{margin-top:34px;scroll-margin-top:110px}
+.admin-section h2{margin-bottom:16px}
+.status-pill{display:inline-block;border-radius:999px;padding:4px 10px;background:#e9f7ee;color:#176b35;font-size:.8rem;font-weight:800}
+.status-pill.pending{background:#fff3c4;color:#7a5a00}
+@media(max-width:1020px){.newsletter-hero,.admin-shell{grid-template-columns:1fr}.admin-nav{position:static}.kpi-grid{grid-template-columns:repeat(2,1fr)}.newsletter-benefits{grid-template-columns:1fr}}
+@media(max-width:640px){.kpi-grid{grid-template-columns:1fr}.subscribe-card{padding:26px 20px}}
+
 </style>
 </head>
 <body>
@@ -2499,7 +2536,7 @@ img, svg { max-width: 100%; }
         <div>
           <span class="kicker">Newsletter</span>
           <h2>Get Local SEO Tips</h2>
-          <p>Subscribe through WhatsApp for practical Google Business Profile, Google Maps and review tips. No spam, no fake promises.</p>
+          <p>Get practical Google Business Profile, Google Maps and review tips by email. No spam, no fake promises, unsubscribe anytime.</p>
         </div>
         <form class="newsletter-form" data-newsletter-form>
             <label class="sr-only" for="newsletter-name-main">Your name</label>
