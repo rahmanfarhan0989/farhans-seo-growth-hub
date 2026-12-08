@@ -191,14 +191,24 @@ document.addEventListener('DOMContentLoaded', () => {
   topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   document.querySelectorAll('[data-newsletter-form]').forEach((form) => {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const data = new FormData(form);
       const name = String(data.get('name') || '').trim();
       const email = String(data.get('email') || '').trim();
-      const text = `Hi Farhan, please subscribe me to your Local SEO tips.${name ? `\nName: ${name}` : ''}${email ? `\nEmail: ${email}` : ''}`;
-      window.open('https://wa.me/8801584061681?text=' + encodeURIComponent(text), '_blank');
-      window.setTimeout(() => { window.location.href = '/farhans-seo-growth-hub/newsletter-success/'; }, 700);
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn) { btn.disabled = true; btn.textContent = 'Subscribing...'; }
+      try {
+        await fetch('https://script.google.com/macros/s/AKfycbz2cmLw2WfginRBOOI8T3XxihW5Fw5gCbxjH-EIHMbLwF7nuQv-NiJBkKr-bV4Eu3sX/exec', {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams({ name, email })
+        });
+        window.location.href = '/farhans-seo-growth-hub/newsletter-success/';
+      } catch (err) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Subscribe'; }
+        alert('Subscription failed. Please try again.');
+      }
     });
   });
 
