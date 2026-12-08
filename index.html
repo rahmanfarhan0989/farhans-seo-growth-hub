@@ -3411,9 +3411,11 @@ document.getElementById('emailBtn').addEventListener('click', function(){
       var data=new FormData(form);
       var name=String(data.get('name')||'').trim();
       var email=String(data.get('email')||'').trim();
-      var text='Hi Farhan, please subscribe me to your Local SEO tips.'+(name?'\nName: '+name:'')+(email?'\nEmail: '+email:'');
-      window.open('https://wa.me/8801584061681?text='+encodeURIComponent(text),'_blank');
-      window.setTimeout(function(){ window.location.href='/farhans-seo-growth-hub/newsletter-success/'; },700);
+      var btn=form.querySelector('button[type="submit"]');
+      if(btn){btn.disabled=true;btn.textContent='Subscribing...';}
+      fetch('https://script.google.com/macros/s/AKfycbz2cmLw2WfginRBOOI8T3XxihW5Fw5gCbxjH-EIHMbLwF7nuQv-NiJBkKr-bV4Eu3sX/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams({name:name,email:email})})
+        .then(function(){window.location.href='/farhans-seo-growth-hub/newsletter-success/';})
+        .catch(function(){if(btn){btn.disabled=false;btn.textContent='Subscribe';}alert('Subscription failed. Please try again.');});
     });
   });
 })();
