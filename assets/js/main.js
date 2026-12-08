@@ -178,3 +178,127 @@ document.addEventListener('DOMContentLoaded', () => {
 function esc(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+
+/* Hybrid blog system (agency + blog, 2026-12-08) */
+document.addEventListener('DOMContentLoaded', () => {
+  const topBtn = document.createElement('button');
+  topBtn.className = 'back-to-top';
+  topBtn.type = 'button';
+  topBtn.setAttribute('aria-label', 'Back to top');
+  topBtn.textContent = '↑';
+  document.body.appendChild(topBtn);
+  window.addEventListener('scroll', () => topBtn.classList.toggle('show', window.scrollY > 600), { passive: true });
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  document.querySelectorAll('[data-newsletter-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const text = `Hi Farhan, please subscribe me to your Local SEO tips.${name ? `\nName: ${name}` : ''}${email ? `\nEmail: ${email}` : ''}`;
+      window.open('https://wa.me/8801584061681?text=' + encodeURIComponent(text), '_blank');
+      window.setTimeout(() => { window.location.href = '/farhans-seo-growth-hub/newsletter-success/'; }, 700);
+    });
+  });
+
+  document.querySelectorAll('[data-copy-url]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.getAttribute('data-copy-url'));
+        btn.textContent = 'Link Copied';
+      } catch (err) {
+        btn.textContent = 'Copy Failed';
+      }
+    });
+  });
+
+  const blogGrid = document.getElementById('blogGrid');
+  const blogSearch = document.getElementById('blogSearch');
+  let activeFilter = 'all';
+  let activePage = 1;
+
+  function paginate(grid, page) {
+    if (!grid) return;
+    const pageSize = Number(grid.getAttribute('data-page-size') || 9);
+    const cards = Array.from(grid.querySelectorAll(':scope > article'));
+    const visible = cards.filter((card) => card.getAttribute('data-match') !== '0');
+    const pages = Math.max(1, Math.ceil(visible.length / pageSize));
+    const current = Math.min(Math.max(1, page), pages);
+    cards.forEach((card) => { card.style.display = 'none'; });
+    visible.slice((current - 1) * pageSize, current * pageSize).forEach((card) => { card.style.display = 'flex'; });
+    const controls = document.querySelector(`[data-pagination-for="${grid.id}"]`);
+    if (!controls) return;
+    controls.innerHTML = '';
+    if (pages <= 1) return;
+    const makeBtn = (label, target, disabled, active) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.disabled = disabled;
+      if (active) b.className = 'active';
+      b.addEventListener('click', () => {
+        if (grid.id === 'blogGrid') activePage = target;
+        paginate(grid, target);
+        grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      controls.appendChild(b);
+    };
+    makeBtn('Previous', current - 1, current === 1, false);
+    for (let i = 1; i <= pages; i += 1) makeBtn(String(i), i, false, i === current);
+    makeBtn('Next', current + 1, current === pages, false);
+  }
+
+  function applyBlogFilters() {
+    if (!blogGrid) return;
+    const q = blogSearch ? blogSearch.value.trim().toLowerCase() : '';
+    blogGrid.querySelectorAll(':scope > article').forEach((card) => {
+      const catMatch = activeFilter === 'all' || card.getAttribute('data-cat') === activeFilter;
+      const textMatch = !q || (card.getAttribute('data-search') || '').includes(q);
+      card.setAttribute('data-match', catMatch && textMatch ? '1' : '0');
+    });
+    activePage = 1;
+    paginate(blogGrid, activePage);
+    const empty = document.getElementById('blogEmpty');
+    if (empty) empty.hidden = blogGrid.querySelectorAll('article[data-match="1"]').length > 0;
+  }
+
+  if (blogGrid) {
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('[data-filter]').forEach((b) => {
+          b.classList.remove('btn-navy');
+          b.classList.add('btn-outline-navy');
+        });
+        btn.classList.remove('btn-outline-navy');
+        btn.classList.add('btn-navy');
+        applyBlogFilters();
+      });
+    });
+    if (blogSearch) blogSearch.addEventListener('input', applyBlogFilters);
+    applyBlogFilters();
+  }
+
+  document.querySelectorAll('.paginated-grid').forEach((grid) => {
+    if (grid.id !== 'blogGrid') paginate(grid, 1);
+  });
+
+  const searchResults = document.getElementById('searchResults');
+  if (searchResults && Array.isArray(window.SEARCH_INDEX)) {
+    const params = new URLSearchParams(window.location.search);
+    const q = (params.get('q') || '').trim().toLowerCase();
+    const input = document.getElementById('siteSearchInput');
+    if (input) input.value = params.get('q') || '';
+    const matches = window.SEARCH_INDEX.filter((item) => !q || (`${item.title} ${item.category} ${item.excerpt}`).toLowerCase().includes(q));
+    const heading = document.getElementById('searchHeading');
+    if (heading) heading.textContent = q ? `${matches.length} result${matches.length === 1 ? '' : 's'} for "${params.get('q')}"` : 'Search the site';
+    searchResults.innerHTML = matches.length ? matches.map((item) => `
+      <article class="search-result">
+        <span class="eyebrow">${item.category}</span>
+        <h3><a href="${item.url}">${item.title}</a></h3>
+        <p>${item.excerpt}</p>
+        <a class="card-cta" href="${item.url}">Open Page →</a>
+      </article>`).join('') : '<p>No matching guides found. Try “Google Maps”, “reviews” or “citations”.</p>';
+  }
+});

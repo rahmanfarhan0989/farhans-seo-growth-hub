@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /newsletter-success/
+Disallow: /search/
+Disallow: /admin/
 
 Sitemap: https://farhansseogrowthhub.com/sitemap.xml
