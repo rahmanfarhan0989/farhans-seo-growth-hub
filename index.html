@@ -2027,6 +2027,21 @@ img, svg { max-width: 100%; }
 @media(max-width:1020px){.newsletter-hero,.admin-shell{grid-template-columns:1fr}.admin-nav{position:static}.kpi-grid{grid-template-columns:repeat(2,1fr)}.newsletter-benefits{grid-template-columns:1fr}}
 @media(max-width:640px){.kpi-grid{grid-template-columns:1fr}.subscribe-card{padding:26px 20px}}
 
+
+/* Header layout fix: keep search/subscribe/audit inside pill (2026-12-08) */
+header.site{max-width:1160px}
+.header-in{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:0 10px 0 18px}
+.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-text{white-space:nowrap}
+.logo-text b{font-size:.98rem}
+nav.main{gap:0;min-width:0}
+nav.main a,nav.main button{padding:9px 10px;font-size:.9rem}
+.header-search{width:40px;height:40px;flex:0 0 40px}
+.header-subscribe{font-size:.92rem}
+.header-cta{padding:10px 16px;white-space:nowrap}
+@media(max-width:1120px){.header-subscribe{display:none}}
+@media(max-width:1020px){.header-search{display:none}.header-cta{display:none}}
+
 </style>
 </head>
 <body>
@@ -2053,10 +2068,14 @@ img, svg { max-width: 100%; }
       <div class="logo-text"><b>Farhan's SEO</b><span>Growth Hub</span></div>
     </div>
     <nav class="main" id="mainNav" aria-label="Main navigation"></nav>
-    <a class="header-search" href="/farhans-seo-growth-hub/search/" aria-label="Search articles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="header-subscribe" href="/farhans-seo-growth-hub/newsletter/">Subscribe</a><button class="btn btn-gold btn-sm header-cta" data-nav="contact" data-audit="1">Get Free SEO Audit</button>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    <div class="header-actions">
+      <a class="header-search" href="/farhans-seo-growth-hub/search/" aria-label="Search articles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="header-subscribe" href="/farhans-seo-growth-hub/newsletter/">Subscribe</a>
+      <button class="btn btn-gold btn-sm header-cta" data-nav="contact" data-audit="1">Get Free SEO Audit</button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
   <div class="mobile-nav" id="mobileNav"></div>
 </header>
