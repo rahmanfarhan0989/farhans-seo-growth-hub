@@ -2001,3 +2001,17 @@ img, svg { max-width: 100%; }
 .status-pill.pending{background:#fff3c4;color:#7a5a00}
 @media(max-width:1020px){.newsletter-hero,.admin-shell{grid-template-columns:1fr}.admin-nav{position:static}.kpi-grid{grid-template-columns:repeat(2,1fr)}.newsletter-benefits{grid-template-columns:1fr}}
 @media(max-width:640px){.kpi-grid{grid-template-columns:1fr}.subscribe-card{padding:26px 20px}}
+
+/* Premium polish 2026-12-09 */
+html,body{overflow-x:hidden}
+:focus-visible{outline:3px solid #111;outline-offset:3px;border-radius:6px}
+.btn{min-height:52px}
+.blog-card,.category-card,.benefit-card,.admin-card{transition:transform .25s ease,box-shadow .25s ease}
+.blog-card:hover,.category-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(17,17,17,.10)}
+.blog-meta,.blog-card-meta,.post-meta{color:#6b6250;font-weight:650}
+.faq-btn{min-height:60px}
+.cta-band{background:linear-gradient(180deg,#fff,#FBF6E3);box-shadow:0 20px 50px rgba(17,17,17,.06)}
+.footer-cols a{display:inline-block;padding:4px 0}
+input,select,textarea{font-size:16px}
+@media(max-width:640px){.cta-band{padding:48px 22px}.faq-btn{padding:18px}.btn{width:auto}}
+@media(prefers-reduced-motion:reduce){.blog-card,.category-card{transition:none}.blog-card:hover{transform:none}}
