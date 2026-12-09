@@ -325,6 +325,7 @@ p { margin: 0; }
   box-shadow: var(--shadow-lg);
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transform: translateY(8px);
   transition: var(--ease);
   z-index: 99;
@@ -335,6 +336,7 @@ p { margin: 0; }
 .dropdown:focus-within .dropdown-menu {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(0);
 }
 
