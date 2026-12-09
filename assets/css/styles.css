@@ -2017,3 +2017,43 @@ html,body{overflow-x:hidden}
 input,select,textarea{font-size:16px}
 @media(max-width:640px){.cta-band{padding:48px 22px}.faq-btn{padding:18px}.btn{width:auto}}
 @media(prefers-reduced-motion:reduce){.blog-card,.category-card{transition:none}.blog-card:hover{transform:none}}
+
+/* Blog article design 2026-12-09: boxed tables + designed typography (all blog posts) */
+.blog-article{font-size:17px;line-height:1.75;color:#333}
+.blog-article>p{margin:0 0 18px}
+.blog-article>p:first-child{font-size:1.07rem;line-height:1.7;color:#1c1c1c;background:#fff;border:1px solid #e8e2d6;border-left:5px solid var(--gold);border-radius:16px;padding:20px 22px;box-shadow:0 8px 24px rgba(17,17,17,.05)}
+.blog-article h2{position:relative;padding-left:18px;margin:44px 0 14px;font-size:clamp(26px,3vw,34px);line-height:1.2}
+.blog-article h2::before{content:"";position:absolute;left:0;top:.16em;bottom:.16em;width:5px;border-radius:99px;background:var(--gold)}
+.blog-article h3{margin:32px 0 12px;padding-bottom:9px;font-size:21px;line-height:1.3;background:linear-gradient(var(--gold),var(--gold)) left bottom/46px 3px no-repeat}
+.blog-article strong{color:#111;font-weight:750}
+.blog-article a{color:#8a6400;font-weight:650;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px}
+.blog-article a:hover{background:var(--gold-tint);color:#111}
+.blog-article ul,.blog-article ol{display:grid;gap:10px;margin:8px 0 24px;padding:0}
+.blog-article ul li,.blog-article ol li{position:relative;background:#fff;border:1px solid #ece5d5;border-radius:14px;padding:12px 16px 12px 46px;line-height:1.6;box-shadow:0 4px 14px rgba(17,17,17,.03)}
+.blog-article ul li::before{content:"\2713";position:absolute;left:14px;top:12px;width:21px;height:21px;border-radius:50%;background:var(--gold);color:#111;font-size:12px;font-weight:800;display:grid;place-items:center}
+.blog-article ol{counter-reset:blog-step}
+.blog-article ol li{counter-increment:blog-step;padding-left:52px}
+.blog-article ol li::before{content:counter(blog-step);position:absolute;left:14px;top:11px;width:25px;height:25px;border-radius:50%;background:#111;color:var(--gold);font-size:13px;font-weight:800;display:grid;place-items:center}
+.blog-article blockquote{background:#111;color:#f5f0df;border-left:6px solid var(--gold)!important;border-radius:20px;padding:26px 28px!important;margin:30px 0!important;box-shadow:0 16px 36px rgba(17,17,17,.16);font-size:1.02rem;line-height:1.7}
+.blog-article blockquote p{margin:0 0 12px}
+.blog-article blockquote p:last-child{margin-bottom:0;font-size:.9rem;color:#d8d2c2}
+.blog-article blockquote a{color:var(--gold)}
+.table-box{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #e3dac6;border-radius:18px;background:#fff;box-shadow:0 12px 30px rgba(17,17,17,.07);margin:26px 0}
+.article-main table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;font-size:.95rem;line-height:1.55}
+.table-box table{min-width:560px}
+.article-main table th{background:#111;color:#fff;text-align:left;padding:15px 18px;font-size:.82rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-bottom:3px solid var(--gold);white-space:nowrap}
+.article-main table td{padding:14px 18px;border-bottom:1px solid #eee6d4;color:#333;vertical-align:top}
+.article-main table tbody tr:nth-child(even) td{background:#fbf7ea}
+.article-main table tbody tr:hover td{background:#fff3c4}
+.article-main table tbody tr:last-child td{border-bottom:0}
+.article-main table td:first-child{font-weight:700;color:#111}
+.article-main .aeo-box{border-left:5px solid var(--gold);box-shadow:0 10px 26px rgba(17,17,17,.06)}
+.article-main .key-takeaways{box-shadow:0 10px 26px rgba(17,17,17,.05)}
+.article-main .key-takeaways h2{position:relative;padding-left:18px;font-size:clamp(23px,2.6vw,29px)}
+.article-main .key-takeaways h2::before{content:"";position:absolute;left:0;top:.16em;bottom:.16em;width:5px;border-radius:99px;background:var(--gold)}
+.article-main .key-takeaways ul{display:grid;gap:9px;margin:14px 0 4px;padding:0}
+.article-main .key-takeaways ul li{position:relative;padding-left:32px;line-height:1.6}
+.article-main .key-takeaways ul li::before{content:"\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--gold);color:#111;font-size:12px;font-weight:800;display:grid;place-items:center}
+.article-main .key-takeaways a{color:#8a6400;font-weight:650;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+.article-main .faq-box{background:#fff;border:1px solid #e8e2d6;border-radius:16px;margin-bottom:12px;overflow:hidden}
+@media(max-width:640px){.blog-article{font-size:16.5px}.blog-article h2{margin-top:36px}.blog-article>p:first-child{padding:17px 18px}.blog-article blockquote{padding:22px!important}.table-box{border-radius:14px}.article-main table th,.article-main table td{padding:12px 14px}}
