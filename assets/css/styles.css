@@ -2334,3 +2334,17 @@ footer.site h1,footer.site h2,footer.site h3,footer.site h4,.footer-head{color:#
   .blog-card,.hybrid-card,.service-card,.category-card,.btn{transition:none}
   .blog-card:hover,.hybrid-card:hover,.service-card:hover,.category-card:hover{transform:none}
 }
+
+/* Blog cards limited size 2026-12-14: no tall empty boxes */
+.blog-card,.hybrid-card{align-self:start;height:auto}
+.blog-card-thumb img{height:170px !important;object-fit:cover}
+.blog-card-body{padding:20px 22px 22px !important;flex:none}
+.blog-card-body .eyebrow{margin-bottom:8px}
+.blog-card-body h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px;line-height:1.3}
+.blog-card-body p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:0;line-height:1.6}
+.blog-card-body .card-meta{margin:14px 0 10px}
+.blog-card-body .card-cta{margin-top:0}
+@media(max-width:760px){
+  .blog-card-thumb img{height:160px !important}
+  .blog-card-body{padding:18px 20px 20px !important}
+}
