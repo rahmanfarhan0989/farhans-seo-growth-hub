@@ -2083,3 +2083,70 @@ h2{font-size:28px !important}
 h3{font-size:22px !important}
 .hero h1{font-size:32px !important}
 }
+
+/* MOBILE INNER-PAGE DESIGN FIX 2026-12-13 — homepage inline CSS untouched, PC untouched */
+@media(max-width:760px){
+  .container,.wrap{padding:0 18px}
+  .site-header,header.site{margin:10px 12px 0;top:10px;border-radius:28px}
+  .header-inner,.header-in{display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 10px 0 16px;gap:12px}
+  .header-inner>div:last-child,.header-in>div:last-child{margin-left:auto}
+  .mobile-btn,.burger{margin-left:auto}
+  .logo-text b,.brand-title{font-size:.98rem;white-space:nowrap}
+  .section,section{padding:52px 0}
+  .sub-hero,.page-hero{padding:44px 0 40px}
+  .sub-hero h1,.page-hero h1{font-size:30px !important;line-height:1.18}
+  .sub-hero p,.page-hero p{font-size:16px !important}
+  .section-head,.sec-head{margin-bottom:32px}
+  .section-title,.sec-head h2{font-size:28px !important;line-height:1.2}
+  .newsletter-copy h1{font-size:32px !important}
+  .featured-blog-body h2{font-size:26px !important}
+  .btn{white-space:normal;max-width:100%;padding:13px 22px;line-height:1.3}
+  .cta-btns,.cta-btns-x{flex-direction:column;align-items:stretch}
+  .cta-btns .btn,.cta-btns-x .btn{width:100%}
+  .cta-band,.cta-band-x{padding:40px 20px;border-radius:22px}
+  .cta-band h2,.cta-band-x h2{font-size:28px !important}
+  .card,.process-card,.step,.case-card,.proof-box,.benefit-card,.admin-card,.side-card,.search-result{padding:22px 20px}
+  .founder-panel,.form-panel,.form-card,.subscribe-card,.newsletter-band,.testi-card{padding:28px 20px;border-radius:22px}
+  .aeo-box,.key-takeaways,.comments-box,.ymyl-box,.eeat-bar{padding:20px}
+  .faq-btn{padding:16px 18px;gap:12px;text-align:left}
+  .faq-plus{flex-shrink:0}
+  .faq-body-inner{padding:0 18px 18px}
+  .svc-row,.svc-row.flip{padding:36px 20px;gap:20px;border-radius:24px;margin-bottom:18px}
+  .svc-visual{min-height:0}
+  .svc-visual img{height:200px;border-radius:18px}
+  .svc-row-num{font-size:72px}
+  .featured-blog{border-radius:22px}
+  .featured-blog img{height:210px;min-height:0}
+  .featured-blog-body{padding:26px 22px}
+  .blog-card-thumb img{height:170px}
+  .blog-card-body,.blog-body{padding:20px}
+  .category-card img{height:150px}
+  .category-card div{padding:20px}
+  .author-hero img{width:150px;height:150px}
+  .author-bio{padding:22px 20px}
+  .author-bio img{width:88px;height:88px}
+  .proof-stats{flex-wrap:wrap;gap:6px 14px}
+  .ba-card strong{font-size:1rem}
+  .geo-table{min-width:520px}
+  .blog-article h2{font-size:24px !important}
+  .blog-article ul li,.blog-article ol li{padding:12px 14px 12px 44px}
+  .modal-wrap{padding:14px}
+  .modal-box{padding:28px 20px}
+  .site-footer,footer.site{padding-top:48px}
+  .footer-cols,.foot-grid{gap:30px;padding-bottom:34px}
+  .mobile-bar .btn,.mobile-callbar .btn{flex:1;padding:12px 10px;font-size:14px}
+  .wa-float{bottom:88px;right:16px;width:52px;height:52px}
+  .back-to-top{right:16px;bottom:152px}
+  img{height:auto}
+  .featured-blog img,.blog-card-thumb img,.category-card img,.svc-visual img,.author-hero img,.author-bio img{height:auto}
+  .featured-blog img{height:210px}.blog-card-thumb img{height:170px}.category-card img{height:150px}.svc-visual img{height:200px}
+  .author-hero img{height:150px}.author-bio img{height:88px}
+}
+@media(max-width:480px){
+  .container,.wrap{padding:0 16px}
+  .sub-hero h1,.page-hero h1{font-size:28px !important}
+  .section-title,.sec-head h2{font-size:26px !important}
+  .ba-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .hero-stats,.hero-kpis{flex-direction:column}
+  .hstat+.hstat,.kpi-box+.kpi-box{border-left:0;border-top:1px solid var(--line)}
+}
