@@ -2921,3 +2921,20 @@ body h1,body h2{overflow:visible!important;padding-bottom:.08em}
 body .hero h1,body .hero-grid h1{line-height:1.12!important;overflow:visible!important;padding-bottom:.1em!important}
 body .hero{overflow:visible!important}
 
+/* BUGFIX2 2026-12-16: newsletter strong, unified menu */
+body li strong,body li b,body p strong,body p b,body .check-list strong,body .tick-list strong,
+body .checklist strong,body .newsletter-card strong,body .card li strong{color:#ffffff!important}
+body p,body li{color:#dcdce2}
+body .muted,body .text-muted,body .sub,body .lead{color:#c9c9d1!important}
+body .site-header,body header.site{position:sticky!important;top:0!important;z-index:1000!important;background:rgba(10,10,10,.96)!important}
+body .header-inner,body .header-in{display:flex!important;align-items:center!important;gap:18px!important;
+  max-width:1240px!important;margin:0 auto!important;padding:10px 20px!important;min-height:68px!important}
+body .header-inner .nav-links,body .header-in .nav-links,body .header-in nav.main{margin-left:auto!important}
+body .nav-drop{position:relative!important}
+body .nav-drop-menu{position:absolute!important;top:calc(100% + 10px)!important;left:0!important;min-width:230px!important;
+  display:none!important;padding:10px!important;border-radius:16px!important;z-index:1001!important}
+body .nav-drop:hover .nav-drop-menu,body .nav-drop:focus-within .nav-drop-menu{display:block!important}
+body .nav-drop-item{display:block!important;padding:9px 12px!important;border-radius:10px!important;white-space:nowrap!important}
+body .mobile-btn,body .burger{display:none!important;background:#1c1c1c!important;color:#fff!important;border:1px solid #f97316!important;border-radius:12px!important;padding:8px!important}
+@media(max-width:1023px){body .nav-links,body nav.main{display:none!important}body .mobile-btn,body .burger{display:inline-flex!important}body .header-subscribe{display:none!important}}
+
