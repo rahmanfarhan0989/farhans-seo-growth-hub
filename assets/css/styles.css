@@ -2879,3 +2879,16 @@ body .card-cta{color:#fdba74!important}
 body .bar-track,body .proof-bar{background:#333333!important}
 body .bar-fill,body .proof-bar-fill{background:#f97316!important}
 
+
+/* SCREENSHOT CONTRAST FIX 2026-12-15: light bands, black-on-dark spans, author line, proof/skill labels */
+body.page-service .cta-split,body .cta-split{background:#161616!important;border:1px solid #2b2b2b!important;border-radius:28px}
+body .cta-split h2,body .cta-split h3,body .section h2.section-title{color:#ffffff!important}
+body .cta-split p,body .cta-split li{color:#e4e4e7!important}
+body .ymyl-box,body .ymyl-box p,body .ymyl-box li,body .ymyl-box span,body .eeat-bar,body .eeat-bar span,body .eeat-bar p{color:#e4e4e7!important}
+body .ymyl-box strong,body .eeat-bar strong{color:#ffffff!important}
+body .ymyl-box a,body .eeat-bar a{color:#fdba74!important}
+body .proof-stats,body .proof-stats span,body .proof-box small,body .ba-card small,body .skill-label,body .bar-label,body .focus-label{color:#d4d4da!important}
+body .proof-box strong,body .ba-card strong,body .proof-top strong{color:#ffffff!important}
+body .proof-box h3 span,body .proof-box h2 span,body .card h3 span,body .skill-card h3 span{color:#fb923c!important}
+body [style*="color:#111"],body [style*="color: #111"],body [style*="color:#000"],body [style*="color: #000"],body [style*="color:black"],body [style*="color: black"],body [style*="color:var(--navy)"],body [style*="color: var(--navy)"]{color:#e4e4e7!important}
+body .section,body section.section{background:transparent!important}
