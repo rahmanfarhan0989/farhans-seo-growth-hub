@@ -2949,3 +2949,9 @@ body .nav-links,body nav.main{flex:1 1 auto!important;justify-content:flex-end!i
 @media(max-width:1100px){body .nav-links,body nav.main{display:none!important}body .mobile-btn,body .burger{display:inline-flex!important}}
 body .article-wrap,body .blog-layout,body .post-layout{max-width:1440px!important}
 @media(max-width:700px){body .container,body .wrap{padding-left:16px!important;padding-right:16px!important}}
+
+/* BUGFIX4 2026-12-16: width increase ALL pages */
+body .container,body .wrap,body .header-inner,body .header-in,body .footer-inner,body .site-footer .container{max-width:1440px!important}
+body .article-main{max-width:none!important}
+body .faq-stack,body .faq-list{max-width:1100px!important}
+body .sec-head{max-width:1100px!important}
