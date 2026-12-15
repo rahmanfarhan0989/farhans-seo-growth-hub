@@ -2749,3 +2749,133 @@ input::placeholder,textarea::placeholder{color:#a8a8b3!important;opacity:1!impor
   input,textarea,select{font-size:16px!important}
   .hstat span,.kpi-lbl{font-size:.78rem!important}
 }
+
+/* CONTRAST FIX 2026-12-15 v22: screenshot-marked invisible text + full-site sweep.
+   Dark template consistency: no white/light card with light text, no dark heading on dark bg. */
+
+/* 1) Headings everywhere, incl. blog/page hero (specificity beats old .sub-hero h1 #132219) */
+body h1,body h2,body h3,body h4,body h5,body h6,
+body .sub-hero h1,body .page-hero h1,body .hero h1,body .sec-head h2,body .section-title,
+body.page-blog-post h1,body .article-main h1,body .blog-article h1{color:#ffffff!important}
+body .hero h1 .hero-grey,body .hero h1 span{color:#f97316!important}
+body .crumb,body .crumb a{color:#d4d4da!important}
+body .eyebrow,body .kicker{color:#fdba74!important}
+
+/* 2) Tools pills, chips, badges, tags, filters: dark pill, light text, orange border */
+body .pill,body .chip,body .tag,body .badge,body .mono-badge,body .category-chip,
+body .filter-pill,body .tool-pill,body .marquee .pill,body .share-row a,body .share-row button,
+body .socials a,body .pagination a,body .pagination button,body .page-numbers a{
+  background:#1c1c1c!important;color:#f4f4f5!important;border:1px solid #f97316!important;box-shadow:none!important}
+body .pill:hover,body .chip:hover,body .tag:hover,body .category-chip:hover,
+body .filter-pill:hover,body .share-row a:hover,body .socials a:hover,
+body .pagination a:hover,body .page-numbers a:hover{
+  background:#f97316!important;color:#111111!important;border-color:#f97316!important}
+body .filter-pill.active,body .category-chip.active,body .pagination .active,
+body .page-numbers .current{background:#f97316!important;color:#111111!important;border-color:#f97316!important}
+
+/* 3) All cards/panels/boxes: dark surface, white title, light body */
+body .card,body .ind,body .benefit-card,body .case-card,body .category-card,body .review-card,
+body .testi-card,body .testimonial-card,body .side-card,body .admin-card,body .search-result,
+body .plan-card,body .price-card,body .process-card,body .step,body .step-card,body .timeline-card,
+body .included-card,body .check-item,body .proof-box,body .proof-card,body .ba-box,body .ba-box.before,
+body .ba-box.after,body .author-bio,body .author-hero,body .faq-box,body .faq-item,body .comments-box,
+body .form-panel,body .form-card,body .founder-panel,body .subscribe-card,body .newsletter-side,
+body .newsletter-band,body .cta-band,body .guarantee-band,body .hero-panel,body .hstat,body .stat-card,
+body .kpi-card,body .tool-card,body .float-card,body .rank-card,body .dashboard-frame,body .eeat-bar,
+body .key-takeaways,body .aeo-box,body .geo-evidence,body .eeat-box,body .ymyl-box,body .svc-row.tone-white,
+body .strip,body .strip-bar,body .hero-stats,body .hero-kpis,body .mobile-callbar,
+body.page-blog-post .article-main,body .article-main,body .blog-card{
+  background:#1c1c1c!important;color:#e4e4e7!important;border-color:#2b2b2b!important;box-shadow:none!important}
+body .card h2,body .card h3,body .card h4,body .ind b,body .benefit-card h3,body .case-card h3,
+body .category-card h3,body .review-card h3,body .testi-card h3,body .testimonial-card h3,
+body .side-card h3,body .admin-card h3,body .search-result h3,body .plan-card h3,body .price-card h3,
+body .process-card h3,body .step h3,body .step-card h3,body .timeline-card h3,body .included-card h3,
+body .check-item h3,body .proof-box h3,body .ba-box h3,body .author-bio h3,body .faq-box h3,
+body .comments-box h3,body .form-panel h3,body .form-card h3,body .founder-panel h3,
+body .hero-panel b,body .blog-card h3,body .blog-card-title,body .svc-row h3,body .service-card h3{
+  color:#ffffff!important}
+body .card p,body .card li,body .card span,body .ind span,body .benefit-card p,body .case-card p,
+body .category-card p,body .review-card p,body .testi-card p,body .testimonial-card p,body .side-card p,
+body .side-card li,body .admin-card p,body .search-result p,body .plan-card p,body .plan-card li,
+body .price-card p,body .price-card li,body .process-card p,body .step p,body .step-card p,
+body .timeline-card p,body .included-card p,body .included-card li,body .check-item p,body .proof-box p,
+body .ba-box p,body .ba-box li,body .author-bio p,body .faq-box p,body .faq-body,body .faq-body p,
+body .faq-body li,body .comments-box p,body .form-panel p,body .form-card p,body .founder-panel p,
+body .hero-panel span,body .blog-card p,body .blog-card-excerpt,body .blog-card-meta,body .strip span,
+body .check-list li,body .tick-list li,body .feature-list li{color:#e4e4e7!important}
+body .ind .em{color:#fdba74!important}
+body .check-list li svg,body .check-list svg,body .tick-list svg{stroke:#f97316!important;color:#f97316!important}
+body .check-dot{background:#f97316!important;color:#111111!important}
+
+/* orange/gold panels: black text (readable), not white */
+body .hero-panel.gold,body .hero-panel.orange{background:#f97316!important;color:#111111!important;border-color:#f97316!important}
+body .hero-panel.gold b,body .hero-panel.gold span,body .hero-panel.orange b,body .hero-panel.orange span{color:#111111!important}
+body .featured-tag{background:#f97316!important;color:#111111!important}
+
+/* inline white-background blocks (homepage clear-profile card) forced dark */
+body [style*="background:#fff"],body [style*="background: #fff"],body [style*="background:#ffffff"],
+body [style*="background: #ffffff"],body [style*="background:white"],body [style*="background: white"]{
+  background:#1c1c1c!important;color:#e4e4e7!important;border-color:#2b2b2b!important;box-shadow:none!important}
+body [style*="background:#fff"] h3,body [style*="background: #fff"] h3,
+body [style*="background:#ffffff"] h3{color:#ffffff!important}
+body [style*="background:#fff"] p,body [style*="background: #fff"] p,
+body [style*="background:#fff"] li,body [style*="background: #fff"] li{color:#e4e4e7!important}
+
+/* 4) Blog article body: dark list cards, tables, quote, takeaway */
+body .blog-article,body .article-main{color:#e4e4e7!important}
+body .blog-article p,body .blog-article li,body .article-main p,body .article-main li{color:#e4e4e7!important}
+body .blog-article ul li,body .blog-article ol li,body .article-main ul li,body .article-main ol li{
+  background:#242424!important;color:#e4e4e7!important;border-color:#333333!important}
+body .blog-article>p:first-child,body .article-main>p:first-child{background:#242424!important;color:#f4f4f5!important}
+body .blog-article h2,body .blog-article h3,body .article-main h2,body .article-main h3{color:#ffffff!important}
+body .blog-article a,body .article-main a{color:#fdba74!important}
+body .blog-article strong,body .article-main strong{color:#ffffff!important}
+body table,body .article-main table,body table.cmp,body .geo-table,body .table-box{
+  background:#1c1c1c!important;color:#e4e4e7!important;border-color:#333333!important}
+body th{background:#f97316!important;color:#111111!important}
+body td{background:#1c1c1c!important;color:#e4e4e7!important;border-color:#333333!important}
+body tr:nth-child(even) td{background:#242424!important}
+body blockquote{background:#242424!important;color:#f4f4f5!important;border-left-color:#f97316!important}
+body blockquote p{color:#f4f4f5!important}
+
+/* 5) Nav, dropdown, mobile menu, forms, buttons */
+body .nav-drop-menu,body .dropdown-menu,body .mobile-menu{
+  background:#161616!important;color:#f4f4f5!important;border-color:#333333!important}
+body .nav-drop-menu a,body .dropdown-menu a,body .mobile-menu a{color:#f4f4f5!important}
+body .nav-drop-menu a:hover,body .dropdown-menu a:hover,body .mobile-menu a:hover{color:#fdba74!important;background:#242424!important}
+body .burger,body .mobile-btn{background:#1c1c1c!important;color:#ffffff!important;border-color:#52525b!important}
+body input,body textarea,body select,body .input,body .field input,body .field select,body .field textarea,
+body .blog-search-form input,body .newsletter-form input,body .blog-search-large input{
+  background:#161616!important;color:#ffffff!important;border:1px solid #52525b!important}
+body input::placeholder,body textarea::placeholder{color:#a8a8b3!important;opacity:1!important}
+body label,body .form-label{color:#ffffff!important}
+body .btn-outline,body .btn-white,body .btn-outline-white,body .btn-outline-w{
+  background:transparent!important;color:#ffffff!important;border:1.5px solid #f97316!important}
+body .btn-outline:hover,body .btn-white:hover,body .btn-outline-white:hover,body .btn-outline-w:hover{
+  background:#f97316!important;color:#111111!important}
+body .btn,body .btn-gold,body .btn-primary,body .header-cta,body .back-to-top{
+  background:#f97316!important;color:#111111!important;border-color:#f97316!important}
+body .faq-btn{color:#ffffff!important;background:transparent!important}
+body .faq-plus{background:transparent!important;color:#fb923c!important}
+body .slider-arrow,body .tarrow{background:#1c1c1c!important;color:#ffffff!important;border:1px solid #f97316!important}
+body .site-footer,body footer.site{background:#0d0d0d!important;color:#d4d4da!important}
+body .site-footer p,body .site-footer li,body footer.site p,body footer.site li{color:#d4d4da!important}
+body .site-footer a,body footer.site a{color:#e4e4e7!important}
+body .footer-bottom{color:#a8a8b3!important}
+
+/* sweep additions: remaining card/list/bar classes found in HTML */
+body .hybrid-card,body .ba-card,body .modal-box,body .cta-band-x,body .cred-item,body .contact-row,
+body .blog-toolbar,body .mobile-bar,body .footer-cat-strip,body .trust-strip,body .topbar{
+  background:#1c1c1c!important;color:#e4e4e7!important;border-color:#2b2b2b!important;box-shadow:none!important}
+body .hybrid-card h3,body .ba-card h3,body .modal-box h3,body .cta-band-x h2,body .cta-band-x h3{color:#ffffff!important}
+body .hybrid-card p,body .ba-card p,body .modal-box p,body .modal-box li,body .cta-band-x p,
+body .card-meta,body .faq-body-inner,body .faq-body-inner p,body .faq-body-inner li,
+body .side-list a,body .toc-list a,body .category-list a,body .tag-list a,body .nav-drop-item,
+body .trust-items span,body .brand-tagline,body .svc-row-eyebrow{color:#e4e4e7!important}
+body .side-list a:hover,body .toc-list a:hover,body .category-list a:hover,body .nav-drop-item:hover{color:#fdba74!important}
+body .city-tag,body .svc-tags span,body .status-pill,body .hero-badge,body .step-badge,body .icon-badge{
+  background:#242424!important;color:#fdba74!important;border:1px solid #f97316!important}
+body .card-cta{color:#fdba74!important}
+body .bar-track,body .proof-bar{background:#333333!important}
+body .bar-fill,body .proof-bar-fill{background:#f97316!important}
+
