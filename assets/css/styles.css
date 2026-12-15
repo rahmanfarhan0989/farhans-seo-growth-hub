@@ -2955,3 +2955,15 @@ body .container,body .wrap,body .header-inner,body .header-in,body .footer-inner
 body .article-main{max-width:none!important}
 body .faq-stack,body .faq-list{max-width:1100px!important}
 body .sec-head{max-width:1100px!important}
+
+/* BUGFIX5 2026-12-16: grouped pill header all pages */
+body .site-header,body header.site{background:transparent!important;padding:14px 20px 0!important}
+body .header-inner,body .header-in{display:grid!important;grid-template-columns:290px minmax(0,1fr) auto!important;
+  align-items:center!important;gap:28px!important;max-width:1440px!important;margin:0 auto!important;
+  padding:10px 22px!important;background:#161616!important;border:1px solid #2b2b2b!important;border-radius:999px!important}
+body .logo,body .brand{grid-column:1!important;justify-self:start!important}
+body .nav-links,body nav.main{grid-column:2!important;justify-self:center!important;justify-content:center!important;display:flex!important;gap:26px!important}
+body .header-inner>div:last-child,body .header-actions{grid-column:3!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:20px!important}
+body .header-subscribe{color:#fff!important;font-weight:700!important;white-space:nowrap!important}
+@media(max-width:1100px){body .header-inner,body .header-in{grid-template-columns:minmax(0,1fr) auto!important;border-radius:28px!important}
+body .nav-links,body nav.main{display:none!important}body .header-inner>div:last-child,body .header-actions{grid-column:2!important}}
