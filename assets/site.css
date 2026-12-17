@@ -41,7 +41,7 @@ header .wrap{background:var(--card);border:1.5px solid var(--line);
 nav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 nav>a:first-child{font-family:'Lora',Georgia,serif;font-weight:700;font-size:1.1rem;color:var(--ink);
   text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
-nav>a:first-child::before{content:"📍";display:inline-flex;align-items:center;justify-content:center;
+nav>a:first-child::before{content:"";background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c94a1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21Z'/%3E%3Ccircle cx='12' cy='10.5' r='2.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:24px 24px;display:inline-flex;align-items:center;justify-content:center;
   width:44px;height:44px;background:#fbe3cf;font-size:20px;transform:rotate(-4deg);
   border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
 nav a{color:var(--ink);text-decoration:none;font-weight:700}
