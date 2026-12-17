@@ -1,0 +1,3 @@
+document.querySelectorAll('.drop>button').forEach(b=>b.addEventListener('click',()=>{const d=b.parentElement,o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
+document.querySelectorAll('.faq-btn').forEach(b=>{b.setAttribute('aria-expanded','true');b.addEventListener('click',()=>{const body=b.parentElement.querySelector('.faq-body');const open=body.style.display!=='none';body.style.display=open?'none':'';b.setAttribute('aria-expanded',String(!open))})});
+document.querySelectorAll('.burger').forEach(b=>b.addEventListener('click',()=>{const m=document.getElementById('menu');const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
