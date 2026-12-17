@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">What consumers check before choosing a local business</title>
+  <desc id="desc">BrightLocal Local Consumer Review Survey 2026: 97 percent read reviews for local businesses, 74 percent look for reviews from the last three months, and 45 percent use AI tools for local recommendations.</desc>
+  <rect width="720" height="360" rx="18" fill="#fffdf7"/>
+  <rect x="1" y="1" width="718" height="358" rx="18" fill="none" stroke="#ead9bf" stroke-width="2"/>
+  <text x="36" y="52" font-family="Georgia, serif" font-size="27" fill="#3d2c1e">What customers check first</text>
+  <text x="36" y="82" font-family="Arial, sans-serif" font-size="16" fill="#6b5a4c">BrightLocal Local Consumer Review Survey 2026, 1,002 US adults</text>
+
+  <text x="36" y="132" font-family="Arial, sans-serif" font-size="17" fill="#3d2c1e">Read reviews for local businesses</text>
+  <rect x="36" y="144" width="560" height="26" rx="13" fill="#f3e7d3"/>
+  <rect x="36" y="144" width="543" height="26" rx="13" fill="#126a5c"/>
+  <text x="612" y="165" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#126a5c">97%</text>
+
+  <text x="36" y="208" font-family="Arial, sans-serif" font-size="17" fill="#3d2c1e">Look for reviews from the last 3 months</text>
+  <rect x="36" y="220" width="560" height="26" rx="13" fill="#f3e7d3"/>
+  <rect x="36" y="220" width="414" height="26" rx="13" fill="#e8a317"/>
+  <text x="612" y="241" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#b97d06">74%</text>
+
+  <text x="36" y="284" font-family="Arial, sans-serif" font-size="17" fill="#3d2c1e">Use AI tools for local recommendations</text>
+  <rect x="36" y="296" width="560" height="26" rx="13" fill="#f3e7d3"/>
+  <rect x="36" y="296" width="252" height="26" rx="13" fill="#67408f"/>
+  <text x="612" y="317" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#67408f">45%</text>
+</svg>
