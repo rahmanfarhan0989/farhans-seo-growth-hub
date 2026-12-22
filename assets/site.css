@@ -1,7 +1,6 @@
 /* Human warm design — approved sample colorful-modern-design-sample (2026-12-17)
    Warm paper grain, Lora serif, Figtree body, Caveat handwritten accents.
    Warm and human only. */
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap');
 :root{
   --paper:#fff7ea; --paper2:#fdf0dc; --card:#fffdf7;
   --ink:#33241a; --muted:#6b5a4c; --text-muted:#6b5a4c; --navy:#33241a; --soft:#58473a;
@@ -21,7 +20,7 @@ body{margin:0;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',Arial,san
 ::selection{background:#f6d38a}
 .wrap,.container{width:min(1440px,100%);margin:auto;padding-inline:clamp(18px,3.4vw,48px)}
 a{color:var(--terra-d)}
-img{max-width:100%}
+img{max-width:100%;height:auto}
 h1,h2,h3,h4{font-family:'Lora',Georgia,serif;font-weight:600;color:var(--ink);line-height:1.14;letter-spacing:-.01em}
 h1{font-size:clamp(2.35rem,4.7vw,4.15rem);margin:14px 0 22px}
 h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin:1.05em 0 .5em}
@@ -179,7 +178,7 @@ footer a{color:var(--soft);font-weight:700;text-decoration:none}
 footer a:hover{color:var(--terra-d);text-decoration:underline;text-underline-offset:4px}
 .sr-only{position:absolute;left:-9999px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:3px solid var(--mustard);outline-offset:2px}
+  outline:3px solid var(--terra-d);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 @media(max-width:1180px){
@@ -328,3 +327,21 @@ footer a:hover{color:var(--terra-d)}
   body .h-svc-row{padding:22px 18px}
   .card,.hybrid-card,.blog-card{box-shadow:4px 4px 0 var(--ink)}
 }
+
+/* 2026-12-22 PC/mobile fix: long URLs/words must not overflow small screens */
+.blog-article a,.card a{overflow-wrap:anywhere}
+.blog-article pre{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.btn{max-width:100%;overflow-wrap:anywhere}
+.prev-next a{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
+.table-box,.geo-table-wrap{max-width:100%}
+@media(max-width:640px){.blog-article table{min-width:0;width:100%}.blog-article th,.blog-article td{overflow-wrap:anywhere}}
+footer a,.crumb a{display:inline-block;padding-block:4px}
+.blog-card>a{display:inline-flex;align-items:center;min-height:40px}
+.read-more,.card a.more{display:inline-flex;align-items:center;min-height:40px}
+.prev-next a{display:block;max-width:100%}
+.prev-next strong{display:block;overflow-wrap:anywhere}
+@media(max-width:640px){.prev-next{flex-direction:column}.prev-next a{flex:none;width:100%}}
+nav.prev-next>a{display:block;max-width:100%}
+nav.prev-next>a>span,nav.prev-next>a>strong{display:block}
+nav.prev-next>a{white-space:normal}
