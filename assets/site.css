@@ -345,3 +345,10 @@ footer a,.crumb a{display:inline-block;padding-block:4px}
 nav.prev-next>a{display:block;max-width:100%}
 nav.prev-next>a>span,nav.prev-next>a>strong{display:block}
 nav.prev-next>a{white-space:normal}
+
+/* CTA box contrast fix 2026-12-25: white card, dark readable text */
+body .h-contact{color:var(--ink)}
+body .h-contact h2,body .h-contact h3{color:var(--ink)}
+body .h-contact p{color:#4a382a}
+body .h-contact .hand-note{color:var(--terra-d)}
+body .h-contact .btn.alt{color:var(--ink)!important;border-color:var(--ink)!important;background:#fff3df}
