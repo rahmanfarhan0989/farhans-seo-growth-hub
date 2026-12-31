@@ -794,3 +794,17 @@ footer .wrap{width:min(1680px,94vw)!important;margin-inline:auto!important;paddi
 .f-bottom .s-footer-id{margin:0;color:#c9c4e8}
 @media(max-width:900px){.f-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.f-grid{grid-template-columns:1fr;gap:26px}footer .wrap{width:100%!important}.f-bottom{flex-direction:column;align-items:flex-start}}
+
+/* Footer layout correction (dark7): left name, middle links, right subscribe+contact */
+.f-grid{grid-template-columns:1.3fr 2.2fr 1.5fr!important}
+.f-brand .f-name{font-family:"Playfair Display",Georgia,serif;font-size:1.9rem;font-weight:700;color:#fff;line-height:1.15;margin:0 0 8px}
+.f-brand p{color:#c9c4e8!important;margin:0 0 10px;max-width:36ch}
+.f-brand .f-id{color:#d9d6f2!important;font-size:.94rem;line-height:1.7}
+.f-links{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.5vw,40px)}
+.f-contact{margin-top:26px}
+.f-contact p{margin:0 0 7px;color:#c9c4e8!important}
+.f-contact a{display:inline;padding:0;color:#d9d6f2!important}
+.f-contact a:hover{color:#fff!important}
+.f-contact strong{color:#fff}
+@media(max-width:1100px){.f-grid{grid-template-columns:1fr 1fr!important}.f-right{grid-column:1/-1}}
+@media(max-width:640px){.f-grid{grid-template-columns:1fr!important}.f-links{grid-template-columns:1fr 1fr}}
