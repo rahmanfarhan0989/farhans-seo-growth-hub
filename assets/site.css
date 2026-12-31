@@ -777,3 +777,20 @@ input::placeholder,textarea::placeholder{color:#a8a3c9!important;opacity:1}
 .h-faq summary::marker{color:#a78bfa!important}
 /* Icon chips keep dark violet on their light chip background */
 .h-num{color:#4c1d95!important}
+
+/* Footer red-box columns (dark7): wide container, 4 columns, no dead space */
+footer .wrap{width:min(1680px,94vw)!important;margin-inline:auto!important;padding-inline:clamp(16px,2vw,36px)!important}
+.f-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:clamp(24px,3.5vw,56px);padding:38px 0 30px;text-align:left}
+.f-col h3{font-family:Manrope,system-ui,sans-serif!important;font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff!important;margin:0 0 14px}
+.f-col a{display:block;padding:5px 0;color:#d9d6f2!important;text-decoration:none;font-weight:600}
+.f-col a:hover{color:#fff!important}
+.f-sub strong{font-size:1.15rem;color:#fff}
+.f-sub p{color:#c9c4e8!important;margin:8px 0 14px;max-width:38ch}
+.f-sub form{display:block!important}
+.f-sub input[type="email"]{width:100%!important;max-width:420px}
+.f-sub button{margin-top:10px}
+.f-bottom{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center;border-top:1px solid rgba(167,139,250,.18);padding:18px 0 26px;color:#c9c4e8;font-size:.92rem}
+.f-bottom a{color:#d9d6f2!important}
+.f-bottom .s-footer-id{margin:0;color:#c9c4e8}
+@media(max-width:900px){.f-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.f-grid{grid-template-columns:1fr;gap:26px}footer .wrap{width:100%!important}.f-bottom{flex-direction:column;align-items:flex-start}}
