@@ -584,3 +584,23 @@ th{background:var(--card2);color:#fff}
 .tool-panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:18px}
 @media(max-width:900px){.grid-3,#services{grid-template-columns:repeat(2,1fr)}.h-steps{grid-template-columns:repeat(2,1fr)}.s-stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.grid-3,#services,.h-steps,.s-audit form{grid-template-columns:1fr}.s-ctas a{width:100%;text-align:center}.s-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* simple sample header dark3 */
+.s-nav{display:flex!important;align-items:center;gap:18px;flex-wrap:nowrap!important;padding:12px 0}
+.s-brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.s-logo{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7c5cf0,#e93d82);color:#fff;font-weight:800;letter-spacing:.04em}
+.s-brand-text{display:grid;line-height:1.15}.s-brand-text strong{color:#fff;white-space:nowrap}.s-brand-text small{color:var(--muted)}
+.s-menu{display:flex!important;flex-wrap:nowrap!important;gap:8px;align-items:center;margin-left:auto;border:none!important;background:transparent!important;box-shadow:none!important}
+.s-menu a{white-space:nowrap}
+.s-menu .audit-btn{padding:11px 22px!important}
+.burger{display:none!important}
+.s-footer-links{padding-top:22px}.s-footer-links nav{display:flex;flex-wrap:wrap;gap:8px 18px}.s-footer-id{margin-top:16px;line-height:1.7}
+@media(max-width:860px){
+ .burger{display:inline-flex!important;align-items:center;justify-content:center;margin-left:auto;background:rgba(18,19,43,.8)!important;color:#fff!important;border:1px solid var(--line)!important;border-radius:999px;width:46px;height:46px}
+ .s-nav{flex-wrap:wrap!important}
+ .s-menu{display:none!important;width:100%;flex-direction:column;align-items:stretch;margin:6px 0 10px}
+ .s-menu.open{display:flex!important}
+ .s-menu a{display:block;text-align:center;padding:13px 18px!important}
+ .s-brand-text small{display:none}
+}
+@media(max-width:420px){.s-brand-text strong{font-size:.95rem;white-space:normal}}
