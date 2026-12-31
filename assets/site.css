@@ -649,3 +649,64 @@ details{background:linear-gradient(180deg,var(--card2),var(--card))!important;bo
 summary{color:#fff;cursor:pointer}
 footer{border-top:1px solid var(--line)!important}
 @media(max-width:640px){.h-stats{grid-template-columns:repeat(2,1fr)!important}.h-stat+.h-stat{border-left:none!important}}
+
+/* ===== Sample-exact re-port 2026-12-31 (dark5) =====
+   Matches approved sample portfolio-website-sample exactly:
+   one "T" avatar, bold sans brand, plain-text nav, solid violet
+   Free Audit pill, tight hero, auto-width eyebrows. */
+:root{--bg:#070812;--violet:#8b7cf6;--violet2:#a78bfa;--pink:#e93d82}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;background-color:#070812!important;
+ background-image:radial-gradient(720px 420px at 50% -120px,rgba(139,124,246,.28),transparent 65%),radial-gradient(560px 360px at 88% 0,rgba(233,61,130,.14),transparent 65%)!important;
+ background-size:100% 100%!important;background-repeat:no-repeat!important}
+h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif!important}
+/* Header exactly like sample */
+header{background:rgba(7,8,18,.92)!important;border-bottom:1px solid rgba(167,139,250,.16)!important}
+.s-nav{padding:14px 0!important;gap:16px}
+.s-logo{width:42px!important;height:42px!important;background:linear-gradient(135deg,#8b7cf6,#e93d82)!important;font-family:Manrope,sans-serif!important;font-size:1.05rem!important;letter-spacing:0!important}
+.s-brand-text strong{font-family:Manrope,system-ui,sans-serif!important;font-weight:800!important;font-size:1rem;color:#fff}
+.s-brand-text small{font-family:Manrope,system-ui,sans-serif!important;font-size:.8rem;color:var(--muted)}
+.s-menu{gap:4px!important}
+.s-menu a{border:none!important;background:transparent!important;box-shadow:none!important;padding:8px 12px!important;border-radius:999px;color:#eceaf6!important;font-weight:700;font-size:.95rem;min-height:0!important}
+.s-menu a:hover{background:transparent!important;color:var(--violet2)!important}
+.s-menu .audit-btn{background:#7c5cf0!important;background-image:none!important;color:#fff!important;padding:10px 22px!important;margin-left:8px;box-shadow:0 10px 26px -12px rgba(124,92,240,.8)!important}
+.s-menu .audit-btn:hover{background:#8b7cf6!important;color:#fff!important}
+.burger{display:none!important}
+/* Eyebrows auto-width, never full-width bars */
+.eyebrow{width:fit-content!important;max-width:100%!important;justify-self:start!important}
+#services>.eyebrow{justify-self:start!important}
+.s-hero .eyebrow{justify-self:center!important;margin-inline:auto!important}
+/* Hero exactly like sample, tight spacing */
+.hero.s-hero{padding:52px 0 34px!important}
+.s-hero h1{font-size:clamp(2.7rem,7.2vw,5.4rem)!important;line-height:1.04!important;max-width:980px!important;margin:18px auto 10px!important}
+.s-benefit{font-size:clamp(1.3rem,2.6vw,1.9rem)!important;margin:0 0 10px!important}
+.s-role{text-transform:none!important;letter-spacing:.02em!important;font-size:1rem!important;font-weight:700!important;color:var(--violet2)!important;margin:0}
+.s-intro{max-width:640px!important;margin:16px auto 0!important;line-height:1.65!important;font-size:1.02rem}
+.hero p{max-width:none}
+.s-pills{margin:20px 0 18px!important}
+.s-ctas{margin:0!important;gap:12px!important}
+.s-cta-featured{display:flex;justify-content:center;margin-top:14px}
+.s-identity{margin:18px 0 0!important}
+.s-stats{margin:34px 0 6px!important}
+.s-lede{margin:24px auto 0!important}
+.s-checks{margin-top:14px!important}
+/* Section spacing tightened to sample */
+.section{padding:clamp(34px,4.5vw,52px) 0!important}
+main>section.wrap{padding-top:clamp(28px,4vw,44px);padding-bottom:clamp(28px,4vw,44px)}
+main>section.wrap.hero{padding-top:52px;padding-bottom:34px}
+h2{margin:.35em 0 .45em!important}
+/* Mobile like sample: nav wraps to second row, no burger */
+@media(max-width:860px){
+ .burger{display:none!important}
+ .s-nav{flex-wrap:wrap!important;padding:12px 0 10px!important}
+ .s-menu{display:flex!important;width:100%;flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-start;align-items:center;margin:4px 0 2px!important;gap:2px!important}
+ .s-menu a{display:inline-flex!important;text-align:left;padding:8px 10px!important}
+ .s-menu .audit-btn{margin-left:4px;padding:9px 18px!important}
+ .s-brand-text small{display:block!important}
+ .hero.s-hero{padding:36px 0 28px!important}
+ .s-ctas a{width:auto!important}
+}
+@media(max-width:640px){
+ .s-ctas{flex-direction:column;align-items:center}
+ .s-ctas a{width:min(100%,340px)!important;text-align:center}
+ .s-cta-featured a{width:min(100%,340px);text-align:center}
+}
