@@ -737,3 +737,43 @@ footer .wrap{width:min(1680px,94vw);margin-inline:auto}
  .hero.s-hero{padding:34px 0 26px!important}
  .s-hero h1{white-space:normal!important}
 }
+
+/* ===== Readable text contrast fix 2026-12-31 (dark7) =====
+   Tasfiqur: checklist/body text was dark brown on near-black.
+   All body text now light lilac/white, WCAG AA+ on #070812:
+   #e8e6f5=16.2:1, #c9c4e8=11.9:1, #a78bfa=7.3:1. */
+:root{--ink:#f4f4fb;--muted:#c9c4e8;--text-muted:#c9c4e8;--soft:#e8e6f5;--navy:#f4f4fb}
+body{color:#e8e6f5}
+p,li,td,label,dd,dt,figcaption,small{color:#e8e6f5}
+h1,h2,h3,h4,h5,h6,summary,th{color:#fff}
+a{color:#c4b5fd}
+a:hover{color:#fff}
+/* Checklist that was unreadable */
+.h-ticks li,.s-checks,.s-checks span{color:#e8e6f5!important}
+.h-ticks li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5 9.5 18 20 6.5'/%3E%3C/svg%3E")!important}
+.h-ticks li::marker,.s-checks span::before{color:#34d399!important}
+/* Secondary / meta text: lighter lilac, still AA */
+.card-meta,.blog-card-body p,.crumb,.crumb a,.h-stat span,.h-sketch figcaption,
+.tool-desc,.s-brand-text small,.card p,.blog-card p,.h-svc-row p,.h-note-card p,
+details p,details li,.faq-box p,.author-bio p,.comments-box p,.sticky-note p,
+.key-takeaways li,.ymyl-box,.geo-evidence p,.prev-next span{color:#c9c4e8!important}
+footer,footer p,footer li,footer small{color:#c9c4e8!important}
+footer a{color:#d9d6f2!important}
+footer a:hover{color:#fff!important}
+/* Tables, FAQ, forms */
+table td,.geo-table td,.blog-article td{color:#e8e6f5!important}
+table th,.geo-table th,.blog-article th{color:#fff!important}
+.blog-article,.blog-article p,.blog-article li{color:#e8e6f5!important}
+label,.s-audit label,.tool-panel label{color:#e8e6f5!important}
+input,select,textarea{color:#fff!important}
+input::placeholder,textarea::placeholder{color:#a8a3c9!important;opacity:1}
+/* Old warm inline colours anywhere -> readable violet/lilac */
+[style*="color:#58473a"],[style*="color:#6b5a4c"],[style*="color:#33241a"],
+[style*="color:#4d3d30"],[style*="color:#666"]{color:#d9d6f2!important}
+[style*="color:#67408f"],[style*="color:#126a5c"],[style*="color:#a83a14"],
+[style*="color:#c94a1f"],[style*="color:#c94f6d"],[style*="color:#2f6da3"],
+[style*="color:#b97d06"]{color:#a78bfa!important}
+.h-wavy,.h-wavy2{color:#a78bfa!important}
+.h-faq summary::marker{color:#a78bfa!important}
+/* Icon chips keep dark violet on their light chip background */
+.h-num{color:#4c1d95!important}
