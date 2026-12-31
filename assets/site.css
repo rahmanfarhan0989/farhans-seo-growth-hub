@@ -604,3 +604,48 @@ th{background:var(--card2);color:#fff}
  .s-brand-text small{display:none}
 }
 @media(max-width:420px){.s-brand-text strong{font-size:.95rem;white-space:normal}}
+
+/* ===== Full-web sample consistency fix 2026-12-31 (dark4) =====
+   Kills old warm-design leftovers on every page type: duplicate TF
+   badge from legacy nav::before, handwritten eyebrows, light sketch
+   cards, dashed notebook borders, rotated cards, light boxes. */
+/* Duplicate TF: legacy nav>a:first-child::before added a second TF
+   badge in the header (and in prev/next nav). Exactly one TF now. */
+nav>a:first-child::before{content:none!important;display:none!important}
+header .wrap{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;padding:0 clamp(18px,3.4vw,48px)!important}
+header{padding:0!important}
+.eyebrow{font-family:Manrope,system-ui,sans-serif!important;transform:none!important;font-size:.72rem!important;letter-spacing:.18em!important;text-transform:uppercase!important}
+.hand-note,.hand{font-family:Manrope,system-ui,sans-serif!important;transform:none!important;font-size:1rem!important;color:var(--violet2)!important}
+.faq-plus{font-family:Manrope,system-ui,sans-serif!important;font-size:1.2rem!important}
+.hero h1{text-decoration:none!important}
+.h-wavy,.h-wavy2{text-decoration:none!important;color:var(--violet2)!important}
+.card,.hybrid-card,.blog-card,.side-card,.faq-box,.service-card{transform:none!important;border-radius:20px!important;background:linear-gradient(180deg,var(--card2),var(--card))!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.grid>.card:nth-child(odd),.grid>.card:nth-child(even),.grid-3>.card:nth-child(odd),.grid-3>.card:nth-child(even){transform:none!important}
+.card:hover,.hybrid-card:hover,.blog-card:hover{transform:translateY(-3px)!important}
+.aeo-box,.key-takeaways{background:#141437!important;border:1px solid var(--line)!important;border-radius:20px!important;transform:none!important;color:var(--muted)}
+.author-bio,.comments-box,.sticky-note{background:linear-gradient(180deg,var(--card2),var(--card))!important;border:1px solid var(--line)!important;border-radius:20px!important;transform:none!important;box-shadow:none!important}
+.sticky-note::before{display:none!important}
+.h-sketch{background:linear-gradient(180deg,var(--card2),var(--card))!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:none!important;transform:none!important;color:var(--muted)}
+.h-sketch::before,.h-sketch::after{display:none!important}
+.h-sketch figcaption{color:var(--muted)!important}
+.h-id-note .h-tf{background:linear-gradient(135deg,#7c5cf0,#e93d82)!important;color:#fff!important;border-radius:50%!important;transform:none!important;font-family:Manrope,sans-serif!important}
+.h-stats{border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+.h-stat+.h-stat{border-left:1px solid var(--line)!important}
+.h-stat b{font-family:"Playfair Display",Georgia,serif!important;color:#fff!important}
+.h-stat span{color:var(--muted)!important}
+.eeat-bar{background:#141437!important;border:1px solid var(--line)!important;border-radius:16px!important;color:var(--muted)}
+.ymyl-box{background:#1d1740!important;border:1px solid var(--line)!important;border-left:4px solid var(--violet)!important;color:var(--muted)}
+.geo-table{background:var(--card)!important}.geo-table th{background:var(--card2)!important;color:#fff!important}
+.geo-table th,.geo-table td{border:1px solid var(--line)!important;color:var(--muted)}
+main .card{box-shadow:none!important}
+[style*="background:#fdf3df"]{background:#141437!important;border-color:var(--line)!important;color:#eceaf6!important}
+[style*="color:#6b5a4c"],[style*="color:#67408f"],[style*="color:#126a5c"],[style*="color:#a83a14"]{color:var(--violet2)!important}
+.prev-next a{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px 22px;text-decoration:none;color:var(--muted)}
+.prev-next a:hover{border-color:var(--violet)}
+.tag-list a,.share-row a{border-radius:999px!important}
+input,select,textarea{min-width:0!important;max-width:100%}
+.blog-card-thumb img{background:#12132b}
+details{background:linear-gradient(180deg,var(--card2),var(--card))!important;border:1px solid var(--line)!important;border-radius:20px!important}
+summary{color:#fff;cursor:pointer}
+footer{border-top:1px solid var(--line)!important}
+@media(max-width:640px){.h-stats{grid-template-columns:repeat(2,1fr)!important}.h-stat+.h-stat{border-left:none!important}}
