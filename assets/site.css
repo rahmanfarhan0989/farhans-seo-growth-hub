@@ -904,3 +904,27 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .v2-profile-img{width:112px;height:112px;object-fit:cover;object-position:center top;border-radius:28px;border:2px solid #14B8A6;box-shadow:0 12px 32px rgba(20,184,166,.25);display:block;margin:0 auto 18px}
+
+/* merge layer dark13: uploaded portfolio design elements */
+.scroll-progress{height:3px;position:fixed;top:0;left:0;width:0;background:linear-gradient(90deg,#14B8A6,#38BDF8);z-index:999}
+.trust-strip{border-block:1px solid #26374B;background:rgba(17,28,45,.65)}
+.trust-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:14px clamp(18px,3.4vw,48px);max-width:1680px;margin:auto}
+.trust-inner span{font-size:11px;color:#A7B4C5;letter-spacing:2px}
+.trust-inner b{font-size:12px;letter-spacing:1px;color:#E8EEF7}
+.trust-inner i{width:4px;height:4px;border-radius:50%;background:#14B8A6}
+.gradient-text{background:linear-gradient(100deg,#14B8A6,#38BDF8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{padding:22px;background:#162438;border:1px solid #26374B;border-radius:16px}
+.step>span{font-weight:800;color:#14B8A6}
+.step h3{margin:14px 0 8px}
+.step p{color:#A7B4C5}
+.evidence-note{color:#A7B4C5;margin-top:18px}
+.evidence-note span{color:#14B8A6;margin-right:8px}
+.fact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.fact-card{padding:22px;background:#162438;border:1px solid #26374B;border-radius:16px}
+.fact-number{font-size:40px;font-weight:800;color:#14B8A6;display:block;line-height:1.1}
+.js-reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.js-reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.steps-grid,.fact-grid{grid-template-columns:1fr 1fr}.trust-inner{justify-content:center;text-align:center}}
+@media(max-width:560px){.steps-grid,.fact-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.js-reveal{opacity:1;transform:none;transition:none}}
