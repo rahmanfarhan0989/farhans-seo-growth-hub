@@ -880,3 +880,25 @@ input,select,textarea{background:#0B1120!important;border:1px solid #26354B!impo
 html,body{overflow-x:clip!important}
 .s-cta-featured a,.btn-gold,.audit-btn,.s-menu .audit-btn{
  background:linear-gradient(92deg,#00D6B2,#25A8E0)!important;color:#06231E!important}
+
+/* ===== Portfolio v2 2027-01-02: new palette + sections ===== */
+:root{--bg:#0B1220;--bg2:#111C2D;--card:#162438;--violet:#14B8A6;--violet2:#38BDF8;--pink:#14B8A6;--ink:#F8FAFC;--muted:#A7B4C5;--line:#26374B}
+body{background:radial-gradient(820px 420px at 85% -5%,rgba(20,184,166,.13),transparent 60%),radial-gradient(700px 400px at 5% 0%,rgba(56,189,248,.12),transparent 60%),#0B1220!important;color:#F8FAFC!important}
+header{background:rgba(11,18,32,.92)!important;border-bottom-color:#26374B!important}
+footer{background:#111C2D!important;border-top-color:#26374B!important}
+.card,.m-card,.tool-card,.blog-card,details,.s-stat,.ev-card{background:#162438!important;border-color:#26374B!important}
+.m-card p,.m-id{color:#A7B4C5}.m-ico,.eyebrow,.s-role{color:#14B8A6!important}
+.grad{background:linear-gradient(92deg,#14B8A6,#38BDF8);-webkit-background-clip:text;background-clip:text}
+.s-menu .audit-btn,.btn.m-cta,.btn-gold,.audit-btn{background:linear-gradient(92deg,#14B8A6,#38BDF8)!important}
+a{color:#38BDF8}a:hover{color:#14B8A6}
+.v2-socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.v2-socials a{border:1px solid #26374B;border-radius:999px;padding:7px 14px;color:#F8FAFC;text-decoration:none}
+.v2-profile{width:92px;height:92px;margin:0 auto 16px;border-radius:24px;border:1px solid #26374B;background:linear-gradient(135deg,#14B8A6,#38BDF8);display:grid;place-items:center;font-size:2rem;font-weight:800;color:#06231E}
+.v2-filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.v2-filters button{background:#111C2D;color:#F8FAFC;border:1px solid #26374B;border-radius:999px;padding:8px 16px;cursor:pointer}
+.v2-filters button[aria-pressed="true"]{background:#14B8A6;color:#06231E;font-weight:800}
+.v2-tag{display:inline-block;font-size:.78rem;color:#14B8A6;border:1px solid #26374B;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+#back-top{position:fixed;right:18px;bottom:18px;z-index:50;width:46px;height:46px;border-radius:50%;border:1px solid #26374B;background:#14B8A6;color:#06231E;font-weight:900;cursor:pointer;display:none}
+#back-top.show{display:block}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

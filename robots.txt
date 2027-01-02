@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://rahmanfarhan0989.github.io/farhans-seo-growth-hub/sitemap.xml
