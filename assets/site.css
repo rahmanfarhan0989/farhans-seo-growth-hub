@@ -808,3 +808,26 @@ footer .wrap{width:min(1680px,94vw)!important;margin-inline:auto!important;paddi
 .f-contact strong{color:#fff}
 @media(max-width:1100px){.f-grid{grid-template-columns:1fr 1fr!important}.f-right{grid-column:1/-1}}
 @media(max-width:640px){.f-grid{grid-template-columns:1fr!important}.f-links{grid-template-columns:1fr 1fr}}
+
+/* ===== Compact evidence card + oversized-box audit (dark8) 2027-01-02 =====
+   Tasfiqur: giant cream BrightLocal chart box was ugly/oversized.
+   Replaced with compact dark stat card, thin bars, sample palette. */
+.ev-card{background:#0d0d1f;border:1px solid rgba(167,139,250,.28);border-radius:20px;
+ padding:22px 26px 18px;margin:20px 0;max-width:880px}
+.ev-title{font-size:1.45rem!important;margin:0 0 4px!important;color:#fff}
+.ev-source{font-size:.88rem;color:#a8a3c9!important;margin:0 0 16px}
+.ev-row{display:grid;grid-template-columns:minmax(180px,1fr) 1.4fr 52px;align-items:center;gap:16px;padding:7px 0}
+.ev-label{font-size:.96rem;color:#e8e6f5;line-height:1.4}
+.ev-track{display:block;height:9px;border-radius:99px;background:#23233f;overflow:hidden}
+.ev-bar{display:block;height:100%;border-radius:99px}
+.ev-teal{background:#2dd4bf}.ev-amber{background:#f5b942}.ev-violet{background:#8b7cf6}
+.ev-pct{font-size:1.05rem;text-align:right}
+.ev-teal-t{color:#2dd4bf!important}.ev-amber-t{color:#f5b942!important}.ev-violet-t{color:#a78bfa!important}
+.ev-cap{font-size:.86rem;color:#a8a3c9!important;margin-top:12px;line-height:1.55}
+@media(max-width:640px){.ev-card{padding:18px}.ev-row{grid-template-columns:1fr 48px;gap:6px 12px}
+ .ev-track{grid-column:1/-1;order:3}.ev-label{order:1}.ev-pct{order:2}}
+/* Audit fixes: other oversized/light remnants */
+img[style*="height:380px"]{height:240px!important}
+blockquote[style*="background:#fdf3df"]{background:#141437!important;border:1px solid rgba(167,139,250,.28)!important;
+ border-left:4px solid #8b7cf6!important;border-radius:16px!important;color:#e8e6f5!important}
+figure{max-width:100%}
