@@ -831,3 +831,44 @@ img[style*="height:380px"]{height:240px!important}
 blockquote[style*="background:#fdf3df"]{background:#141437!important;border:1px solid rgba(167,139,250,.28)!important;
  border-left:4px solid #8b7cf6!important;border-radius:16px!important;color:#e8e6f5!important}
 figure{max-width:100%}
+
+/* ===== Master redesign 2027-01-02 (dark9): navy/teal identity, F logo ===== */
+:root{--bg:#0B1120;--bg2:#111C30;--card:#152238;--card2:#182842;--violet:#00D6B2;--violet2:#25A8E0;--pink:#00D6B2;--ink:#E8EEF7;--muted:#A9BAD2;--line:#26354B;--radius:18px}
+body{background:radial-gradient(820px 420px at 85% -5%,rgba(0,214,178,.13),transparent 60%),radial-gradient(700px 400px at 5% 0%,rgba(37,168,224,.12),transparent 60%),#0B1120!important;color:#E8EEF7!important;font-family:Inter,Manrope,system-ui,sans-serif!important}
+h1,h2,h3,h4{font-family:Inter,Manrope,system-ui,sans-serif!important;color:#fff!important;letter-spacing:-.01em}
+p,li,td,label,dd,figcaption{color:#C7D3E6}
+a{color:#25A8E0}a:hover{color:#00D6B2}
+header{background:rgba(11,17,32,.92)!important;border-bottom:1px solid #26354B!important}
+.s-logo{background:transparent!important;width:44px!important;height:44px!important}
+.f-logo{width:44px;height:44px;display:block}
+.f-name .f-logo{display:inline-block;vertical-align:-10px;width:40px;height:40px;margin-right:8px}
+.s-menu a{color:#E8EEF7!important}.s-menu a:hover{color:#00D6B2!important}
+.s-menu a.nav-active{color:#00D6B2!important;box-shadow:inset 0 -2px 0 #00D6B2;border-radius:0!important}
+.s-menu .audit-btn,.btn.m-cta{background:linear-gradient(92deg,#00D6B2,#25A8E0)!important;color:#06231E!important;font-weight:800}
+.eyebrow{color:#00D6B2!important;border-color:#26354B!important;background:rgba(0,214,178,.07)!important}
+.card,.h-svc-row,.tool-panel,.tool-card,.blog-card,details,.s-stat,.ev-card{background:#152238!important;border:1px solid #26354B!important;border-radius:18px!important;box-shadow:0 18px 40px -28px rgba(0,0,0,.7)}
+.btn{background:#E8EEF7!important;color:#0B1120!important}.btn.alt{background:transparent!important;color:#E8EEF7!important;border-color:#26354B!important}
+footer{background:#111C30!important;border-top:1px solid #26354B!important}
+input,select,textarea{background:#0B1120!important;border:1px solid #26354B!important;color:#E8EEF7!important}
+.m-h1{font-size:clamp(2.4rem,5.2vw,4.3rem)!important;line-height:1.12!important;white-space:normal!important;max-width:980px!important}
+.grad{background:linear-gradient(92deg,#00D6B2,#25A8E0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-role{color:#00D6B2!important}
+.m-sec{padding-top:clamp(30px,4vw,52px);padding-bottom:clamp(30px,4vw,52px)}
+.m-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.m-grid3{grid-template-columns:repeat(3,1fr)}
+.m-card{background:#152238;border:1px solid #26354B;border-radius:18px;padding:24px;transition:transform .25s,border-color .25s}
+.m-card:hover{transform:translateY(-4px);border-color:#00D6B2}
+.m-card h3{margin:8px 0}.m-card p{color:#A9BAD2}.m-ico{color:#00D6B2;font-size:1.3rem}
+.m-cover{height:110px;border-radius:12px;margin-bottom:16px}
+.m-cover.g1{background:linear-gradient(135deg,#00D6B2,#0B3B5C)}.m-cover.g2{background:linear-gradient(135deg,#25A8E0,#123)}.m-cover.g3{background:linear-gradient(135deg,#0E7C86,#25A8E0)}
+.m-why{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;list-style:none;padding:0}
+.m-why li::before{content:"✓ ";color:#00D6B2;font-weight:800}
+.m-id{color:#A9BAD2;margin-top:20px}
+.m-final{text-align:center;background:#111C30;border:1px solid #26354B;border-radius:22px;margin-bottom:40px}
+.m-audit-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.m-audit-form label{display:grid;gap:7px;font-weight:700}.m-audit-form .full{grid-column:1/-1}
+.m-form-note{grid-column:1/-1;color:#A9BAD2;font-size:.9rem}
+.ev-card{background:#111C30!important}.ev-track{background:#26354B}.ev-teal{background:#00D6B2}.ev-violet{background:#25A8E0}
+@media(max-width:1000px){.m-grid{grid-template-columns:repeat(2,1fr)}.m-grid3{grid-template-columns:1fr}}
+@media(max-width:640px){.m-grid,.m-why,.m-audit-form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
